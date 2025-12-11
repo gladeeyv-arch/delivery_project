@@ -129,4 +129,4 @@ git clone https://github.com/your-username/express-delivery.git
 cd express-delivery
 
 # Запуск приложения
-docker-compose up --build
+docker-compose up --build# delivery_project
