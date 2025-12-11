@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;">
+            📦 Создать новый заказ
+        </h1>
+        <p style="color: #666; font-size: 1.1rem;">Заполните форму ниже для быстрой доставки</p>
+    </div>
+
+    <form method="POST" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 2.5rem; border-radius: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <h3 style="color: #2c3e50; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-user" style="color: #3498db;"></i>
+                    Ваши данные
+                </h3>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-signature" style="margin-right: 0.5rem;"></i>
+                        Ваше полное имя
+                    </label>
+                    <input type="text" name="customer_name" class="form-control" required placeholder="Иван Иванов">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                        Телефон для связи
+                    </label>
+                    <input type="text" name="phone" class="form-control" required placeholder="+7 (912) 345-67-89">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>
+                        Адрес доставки
+                    </label>
+                    <textarea name="address" rows="3" class="form-control" required placeholder="Город, улица, дом, квартира"></textarea>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: #2c3e50; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-box" style="color: #e74c3c;"></i>
+                    Информация о заказе
+                </h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-cube" style="margin-right: 0.5rem;"></i>
+                        Название товара
+                    </label>
+                    <input type="text" name="product_name" class="form-control" required placeholder="Например: Смартфон, Документы, Одежда">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-sort-amount-up" style="margin-right: 0.5rem;"></i>
+                        Количество
+                    </label>
+                    <input type="number" name="quantity" value="1" min="1" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>
+                        Описание заказа
+                    </label>
+                    <textarea name="description" rows="3" class="form-control" placeholder="Цвет, размер, особенности доставки..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-clock" style="margin-right: 0.5rem;"></i>
+                        Срочность доставки
+                    </label>
+                    <select name="urgency" class="form-control">
+                        <option value="standard">📦 Стандартная (2-3 дня)</option>
+                        <option value="express">🚀 Срочная (24 часа) +200₽</option>
+                        <option value="super_express">⚡ Супер срочная (до 6 часов) +500₽</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button type="submit" class="btn-primary" style="font-size: 1.1rem; padding: 1.2rem 4rem;">
+                <i class="fas fa-paper-plane"></i>
+                Отправить заказ
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

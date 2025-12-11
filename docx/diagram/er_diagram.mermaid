@@ -1,0 +1,42 @@
+erDiagram
+    CUSTOMERS {
+        int id PK
+        string name
+        string phone
+        string email
+        string address
+        timestamp created_at
+    }
+    
+    PRODUCTS {
+        int id PK
+        string name
+        string description
+        decimal price
+        int stock_quantity
+        string category
+        timestamp created_at
+    }
+    
+    ORDERS {
+        int id PK
+        int customer_id FK
+        timestamp order_date
+        string status
+        decimal total_amount
+        string delivery_address
+        timestamp created_at
+    }
+    
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        decimal unit_price
+        decimal subtotal
+    }
+    
+    CUSTOMERS ||--o{ ORDERS : places
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : includes

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Заказ #{{ order[0] }} - Delivery System</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>📦 Заказ #{{ order[0] }}</h1>
+    
+    <h2>Информация о заказе:</h2>
+    <div style="background-color: #f9f9f9; padding: 15px; border-radius: 5px;">
+        <p><strong>Клиент:</strong> {{ order[7] }}</p>
+        <p><strong>Телефон:</strong> {{ order[8] }}</p>
+        <p><strong>Email:</strong> {{ order[9] or '-' }}</p>
+        <p><strong>Статус:</strong> {{ order[3] }}</p>
+        <p><strong>Общая сумма:</strong> {{ "%.2f"|format(order[4]) }} ₽</p>
+        <p><strong>Адрес доставки:</strong> {{ order[5] }}</p>
+        <p><strong>Дата заказа:</strong> {{ order[2].strftime('%d.%m.%Y %H:%M') }}</p>
+    </div>
+    
+    <h2>Товары в заказе:</h2>
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена за шт.</th>
+                <th>Подитог</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item[6] }}</td>
+                <td>{{ item[3] }} шт.</td>
+                <td>{{ "%.2f"|format(item[4]) }} ₽</td>
+                <td>{{ "%.2f"|format(item[5]) }} ₽</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <br>
+    <a href="/orders">← К списку заказов</a> | 
+    <a href="/">На главную</a>
+</body>
+</html>

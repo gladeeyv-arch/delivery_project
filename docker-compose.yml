@@ -1,0 +1,49 @@
+version: '3.8'
+services:
+  postgres_db:
+    image: postgres:15
+    container_name: postgres_new_container
+    environment:
+      POSTGRES_DB: delivery_db
+      POSTGRES_USER: gladey
+      POSTGRES_PASSWORD: qzswxdecf
+    ports:
+      - "5439:5432"  # На хосте: 5439, в контейнере: 5432
+    volumes:
+      - postgres_data_new:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gladey"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - delivery-network
+
+  web:
+    build: .
+    container_name: web_new_container
+    ports:
+      - "5001:5000"  # На хосте: 5001, в контейнере: 5000
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    environment:
+      # Переменные для приложения
+      DB_HOST: postgres_db  # имя сервиса внутри Docker сети
+      DB_PORT: 5432         # порт ВНУТРИ контейнера PostgreSQL
+      DB_NAME: delivery_db
+      DB_USER: gladey
+      DB_PASSWORD: qzswxdecf
+      FLASK_ENV: development
+      FLASK_DEBUG: "1"
+    volumes:
+      - .:/app
+    networks:
+      - delivery-network
+
+networks:
+  delivery-network:
+    driver: bridge
+
+volumes:
+  postgres_data_new:

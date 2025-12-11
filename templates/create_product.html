@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить товар - Delivery System</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>🛍️ Добавить новый товар</h1>
+    
+    <form method="POST" style="max-width: 500px;">
+        <div style="margin-bottom: 15px;">
+            <label>Название товара:</label><br>
+            <input type="text" name="name" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Описание:</label><br>
+            <textarea name="description" style="width: 100%; padding: 8px; height: 60px;"></textarea>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Цена:</label><br>
+            <input type="number" name="price" step="0.01" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Количество на складе:</label><br>
+            <input type="number" name="stock_quantity" value="0" style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Категория:</label><br>
+            <input type="text" name="category" style="width: 100%; padding: 8px;">
+        </div>
+        
+        <button type="submit" style="padding: 10px 20px;">Добавить товар</button>
+    </form>
+    
+    <br>
+    <a href="/products">← К списку товаров</a> | 
+    <a href="/">На главную</a>
+</body>
+</html>

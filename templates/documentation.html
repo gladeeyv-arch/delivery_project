@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;">
+        📚 Документация проекта
+    </h1>
+    <p style="color: #666; font-size: 1.1rem;">Полное описание системы доставки ExpressDelivery</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Учебный проект</h3>
+        <p>Система разработана в рамках курса по информационным системам</p>
+    </div>
+
+    <div class="feature-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+        <div class="feature-icon">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Многослойная архитектура</h3>
+        <p>Проект реализован с использованием современной архитектуры</p>
+    </div>
+
+    <div class="feature-card" style="background: linear-gradient(135deg, #1dd1a1, #10ac84);">
+        <div class="feature-icon">
+            <i class="fas fa-database"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">База данных</h3>
+        <p>PostgreSQL для надежного хранения данных</p>
+    </div>
+</div>
+
+<!-- Лабораторная работа №2: Постановка задачи -->
+<div style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 2.5rem; border-radius: 20px; margin-bottom: 2rem;">
+    <h2 style="color: #2c3e50; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-tasks" style="color: #3498db;"></i>
+        Лабораторная работа №2: Постановка задачи
+    </h2>
+    
+    <div style="display: grid; gap: 1.5rem;">
+        <div>
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">📋 Предметная область</h3>
+            <p>Система управления доставкой товаров. Позволяет пользователям создавать заказы, указывать данные для доставки и отслеживать статус заказов.</p>
+        </div>
+        
+        <div>
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">🎯 Цели системы</h3>
+            <ul style="color: #555; line-height: 1.6;">
+                <li>Автоматизация процесса создания заказов доставки</li>
+                <li>Учет клиентской информации и адресов доставки</li>
+                <li>Обеспечение прозрачности процесса доставки</li>
+                <li>Упрощение управления заказами для администраторов</li>
+            </ul>
+        </div>
+        
+        <div>
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">👥 Пользователи системы</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <div style="background: white; padding: 1rem; border-radius: 10px; border-left: 4px solid #3498db;">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Клиент</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Создает заказы, указывает данные доставки, просматривает статус заказов</p>
+                </div>
+                <div style="background: white; padding: 1rem; border-radius: 10px; border-left: 4px solid #e74c3c;">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Администратор</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Просматривает все заказы, управляет статусами, экспортирует данные</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Лабораторная работа №3: GitHub и документация -->
+<div style="background: linear-gradient(135deg, #ffeaa7, #fab1a0); padding: 2.5rem; border-radius: 20px; margin-bottom: 2rem;">
+    <h2 style="color: #2c3e50; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fab fa-github" style="color: #333;"></i>
+        Лабораторная работа №3: GitHub и документация
+    </h2>
+    
+    <div style="display: grid; gap: 1rem;">
+        <div>
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">📁 Структура проекта</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 10px; font-family: monospace; font-size: 0.9rem;">
+                <div>express-delivery/</div>
+                <div style="margin-left: 1rem;">├── app.py</div>
+                <div style="margin-left: 1rem;">├── requirements.txt</div>
+                <div style="margin-left: 1rem;">├── Dockerfile</div>
+                <div style="margin-left: 1rem;">├── docker-compose.yml</div>
+                <div style="margin-left: 1rem;">├── README.md</div>
+                <div style="margin-left: 1rem;">└── templates/</div>
+                <div style="margin-left: 2rem;">├── base.html</div>
+                <div style="margin-left: 2rem;">├── index.html</div>
+                <div style="margin-left: 2rem;">├── create_order.html</div>
+                <div style="margin-left: 2rem;">├── orders.html</div>
+                <div style="margin-left: 2rem;">└── documentation.html</div>
+            </div>
+        </div>
+        
+        <div>
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">🔧 Используемые технологии</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <span style="background: #3498db; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Python</span>
+                <span style="background: #e74c3c; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Flask</span>
+                <span style="background: #336791; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">PostgreSQL</span>
+                <span style="background: #f39c12; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Docker</span>
+                <span style="background: #563d7c; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Bootstrap</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Лабораторная работа №4: База данных -->
+<div style="background: linear-gradient(135deg, #a29bfe, #6c5ce7); padding: 2.5rem; border-radius: 20px; margin-bottom: 2rem;">
+    <h2 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-database"></i>
+        Лабораторная работа №4: База данных
+    </h2>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <h3 style="color: white; margin-bottom: 1rem;">🗃️ Структура базы данных</h3>
+        
+        <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
+            <h4 style="color: #2c3e50; margin-bottom: 1rem;">Таблица: orders</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <strong>Поле</strong>
+                    <div>id</div>
+                    <div>customer_name</div>
+                    <div>phone</div>
+                    <div>address</div>
+                    <div>product_name</div>
+                </div>
+                <div>
+                    <strong>Тип данных</strong>
+                    <div>SERIAL PRIMARY KEY</div>
+                    <div>VARCHAR(100)</div>
+                    <div>VARCHAR(20)</div>
+                    <div>TEXT</div>
+                    <div>VARCHAR(200)</div>
+                </div>
+            </div>
+        </div>
+        
+        <p style="color: white; font-style: italic;">
+            База данных использует PostgreSQL 13, развернута в Docker-контейнере. 
+            Автоматическое создание таблиц при первом запуске приложения.
+        </p>
+    </div>
+</div>
+
+<!-- Лабораторная работа №5: Форматы данных -->
+<div style="background: linear-gradient(135deg, #fd79a8, #e84393); padding: 2.5rem; border-radius: 20px; margin-bottom: 2rem;">
+    <h2 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-file-export"></i>
+        Лабораторная работа №5: Форматы данных
+    </h2>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <h3 style="color: white; margin-bottom: 1rem;">📤 Экспорт данных</h3>
+        <p style="color: white; margin-bottom: 1rem;">Система поддерживает экспорт данных в трех форматах:</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">{ }</div>
+                <h4 style="color: #2c3e50;">JSON</h4>
+                <p style="color: #666; font-size: 0.9rem;">Структурированный формат для веб-приложений</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                <h4 style="color: #2c3e50;">CSV</h4>
+                <p style="color: #666; font-size: 0.9rem;">Табличный формат для Excel и анализа</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">YAML</div>
+                <h4 style="color: #2c3e50;">YAML</h4>
+                <p style="color: #666; font-size: 0.9rem;">Читаемый формат для конфигураций</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{{ url_for('export_json') }}" class="btn-secondary" style="margin: 0.25rem;">
+                <i class="fas fa-download"></i> Экспорт JSON
+            </a>
+            <a href="{{ url_for('export_csv') }}" class="btn-secondary" style="margin: 0.25rem;">
+                <i class="fas fa-download"></i> Экспорт CSV
+            </a>
+            <a href="{{ url_for('export_yaml') }}" class="btn-secondary" style="margin: 0.25rem;">
+                <i class="fas fa-download"></i> Экспорт YAML
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Лабораторная работа №6: Документирование -->
+<div style="background: linear-gradient(135deg, #00b894, #00a085); padding: 2.5rem; border-radius: 20px;">
+    <h2 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-book"></i>
+        Лабораторная работа №6: Документирование проекта
+    </h2>
+    
+    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <h3 style="color: white; margin-bottom: 1rem;">📖 Полная документация</h3>
+        
+        <div style="color: white; line-height: 1.6;">
+            <p>Данная страница является частью полной документации проекта, которая включает:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li>Пояснительную записку с описанием всех этапов разработки</li>
+                <li>Техническую документацию по архитектуре системы</li>
+                <li>Руководство пользователя</li>
+                <li>Исходный код с комментариями</li>
+                <li>Презентацию проекта</li>
+            </ul>
+            
+            <p style="margin-top: 1rem;">
+                <strong>Архитектура:</strong> Многослойная (Layered Architecture)<br>
+                <strong>Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap<br>
+                <strong>Backend:</strong> Python Flask<br>
+                <strong>База данных:</strong> PostgreSQL<br>
+                <strong>Контейнеризация:</strong> Docker & Docker Compose
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+    <a href="https://github.com/your-username/express-delivery" class="btn-primary" target="_blank">
+        <i class="fab fa-github"></i>
+        Посмотреть на GitHub
+    </a>
+</div>
+{% endblock %}

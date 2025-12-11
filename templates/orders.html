@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📋 Все заказы</h2>
+
+{% if orders %}
+<table border="1" style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+    <thead>
+        <tr style="background: #f2f2f2;">
+            <th style="padding: 10px;">ID</th>
+            <th style="padding: 10px;">Клиент</th>
+            <th style="padding: 10px;">Телефон</th>
+            <th style="padding: 10px;">Адрес</th>
+            <th style="padding: 10px;">Товар</th>
+            <th style="padding: 10px;">Кол-во</th>
+            <th style="padding: 10px;">Статус</th>
+            <th style="padding: 10px;">Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td style="padding: 10px;"><strong>#{{ order[0] }}</strong></td>
+            <td style="padding: 10px;">{{ order[7] if order[7] else 'Нет данных' }}</td>
+            <td style="padding: 10px;">{{ order[8] if order[8] else 'Нет данных' }}</td>
+            <td style="padding: 10px;">
+                {% if order[4] %}
+                    {{ order[4][:30] }}{% if order[4]|length > 30 %}...{% endif %}
+                {% else %}
+                    Нет адреса
+                {% endif %}
+            </td>
+            <td style="padding: 10px;">{{ order[2] if order[2] else 'Нет названия' }}</td>
+            <td style="padding: 10px;">{{ order[3] if order[3] else 1 }} шт</td>
+            <td style="padding: 10px;">
+                {% if order[5] == 'delivered' %}
+                    <span style="color: green; font-weight: bold;">✓ Доставлен</span>
+                {% elif order[5] == 'transit' %}
+                    <span style="color: orange; font-weight: bold;">В пути</span>
+                {% else %}
+                    <span style="color: blue; font-weight: bold;">Новый</span>
+                {% endif %}
+            </td>
+            <td style="padding: 10px;">
+                {% if order[6] %}
+                    {{ order[6].strftime('%d.%m.%Y %H:%M') }}
+                {% else %}
+                    Нет даты
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Секция экспорта данных -->
+<div style="margin-top: 30px; padding: 20px; background: #e8f4fc; border-radius: 5px;">
+    <h3 style="margin-bottom: 15px;">📊 Экспорт данных (Лабораторная работа №5)</h3>
+    <p style="margin-bottom: 15px;">Скачайте данные всех заказов в различных форматах для анализа и обработки:</p>
+    
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="/export/json" style="padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            📄 Экспорт в JSON
+        </a>
+        <a href="/export/csv" style="padding: 10px 20px; background: #2196F3; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            📊 Экспорт в CSV
+        </a>
+        <a href="/export/yaml" style="padding: 10px 20px; background: #FF9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            📑 Экспорт в YAML
+        </a>
+        <a href="/export/er-diagram" style="padding: 10px 20px; background: #9C27B0; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            🗺️ ER-диаграмма
+        </a>
+    </div>
+</div>
+
+{% else %}
+<div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 5px; margin: 20px 0; border: 1px solid #ddd;">
+    <h3 style="color: #666; margin-bottom: 15px;">📭 Заказов пока нет</h3>
+    <p style="color: #888; margin-bottom: 20px;">Создайте ваш первый заказ и мы сразу же приступим к доставке!</p>
+    <a href="{{ url_for('create_order') }}" style="padding: 12px 24px; background: #4CAF50; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">
+        ➕ Создать первый заказ
+    </a>
+</div>
+{% endif %}
+
+<!-- Статистика -->
+<div style="margin-top: 30px; padding: 20px; background: #f0f0f0; border-radius: 5px; border: 1px solid #ddd;">
+    <h3 style="margin-bottom: 15px;">📈 Статистика заказов</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: bold; color: #2196F3;">{{ orders|length }}</div>
+            <div>Всего заказов</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: bold; color: #4CAF50;">
+                {% set new_orders = orders|selectattr('5', 'equalto', 'new')|list %}
+                {{ new_orders|length }}
+            </div>
+            <div>Новых</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: bold; color: #FF9800;">
+                {% set delivered_orders = orders|selectattr('5', 'equalto', 'delivered')|list %}
+                {{ delivered_orders|length }}
+            </div>
+            <div>Доставлено</div>
+        </div>
+    </div>
+</div>
+
+<!-- Кнопка создания нового заказа -->
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{{ url_for('create_order') }}" style="padding: 12px 30px; background: #2196F3; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">
+        🚀 Создать новый заказ
+    </a>
+</div>
+{% endblock %}

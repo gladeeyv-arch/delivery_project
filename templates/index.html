@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 3rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;">
+        Добро пожаловать в ExpressDelivery! 🚀
+    </h1>
+    <p style="font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto 2rem;">
+        Современная платформа для быстрой и надежной доставки ваших посылок
+    </p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="fas fa-shipping-fast"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Мгновенная доставка</h3>
+        <p>Доставляем ваши заказы в кратчайшие сроки по всему городу</p>
+    </div>
+
+    <div class="feature-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+        <div class="feature-icon">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Отслеживание онлайн</h3>
+        <p>Реальное время отслеживания местоположения вашей посылки</p>
+    </div>
+
+    <div class="feature-card" style="background: linear-gradient(135deg, #1dd1a1, #10ac84);">
+        <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Гарантия сохранности</h3>
+        <p>Все ваши заказы застрахованы и доставляются в целости</p>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); padding: 2.5rem; border-radius: 20px; text-align: center; color: white;">
+    <h2 style="margin-bottom: 1rem; font-size: 2rem;">Как это работает?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">1</div>
+            <h4 style="margin-bottom: 0.5rem;">Создайте заказ</h4>
+            <p>Заполните простую форму с вашими данными</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">2</div>
+            <h4 style="margin-bottom: 0.5rem;">Мы забираем</h4>
+            <p>Курьер забирает ваш заказ в удобное время</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">3</div>
+            <h4 style="margin-bottom: 0.5rem;">Доставляем</h4>
+            <p>Быстрая доставка прямо к вашей двери</p>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+    <a href="{{ url_for('create_order') }}" class="btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+        <i class="fas fa-bolt"></i>
+        Создать первый заказ
+    </a>
+</div>
+{% endblock %}

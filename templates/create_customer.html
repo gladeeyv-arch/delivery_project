@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить клиента - Delivery System</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>👤 Добавить нового клиента</h1>
+    
+    <form method="POST" style="max-width: 500px;">
+        <div style="margin-bottom: 15px;">
+            <label>Имя:</label><br>
+            <input type="text" name="name" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Телефон:</label><br>
+            <input type="text" name="phone" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Email:</label><br>
+            <input type="email" name="email" style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Адрес:</label><br>
+            <textarea name="address" required style="width: 100%; padding: 8px; height: 80px;"></textarea>
+        </div>
+        
+        <button type="submit" style="padding: 10px 20px;">Добавить клиента</button>
+    </form>
+    
+    <br>
+    <a href="/customers">← К списку клиентов</a> | 
+    <a href="/">На главную</a>
+</body>
+</html>

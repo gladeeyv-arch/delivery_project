@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система доставки</title>
+    
+    <style>
+        /* Максимально простой стиль - только для читаемости */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Шапка */
+        .header {
+            background: #f0f0f0;
+            padding: 15px 0;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Навигация */
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Основной контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .container {
+            padding: 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+        
+        /* Подвал */
+        .footer {
+            background: #f0f0f0;
+            padding: 15px 0;
+            border-top: 1px solid #ccc;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #fff;
+            color: #333;
+            border: 1px solid #333;
+            border-radius: 3px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Формы */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        
+        /* Таблицы */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .table th,
+        .table td {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        
+        .table th {
+            background: #f9f9f9;
+        }
+        
+        /* Отзывчивость */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+            
+            .nav-link {
+                text-align: center;
+            }
+            
+            .table {
+                font-size: 0.9rem;
+            }
+            
+            .table th,
+            .table td {
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Система доставки</div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('create_order') }}" class="nav-link">Создать заказ</a>
+                <a href="{{ url_for('orders') }}" class="nav-link">Все заказы</a>
+                <a href="{{ url_for('customers') }}" class="nav-link">Клиенты</a>
+                <a href="{{ url_for('products') }}" class="nav-link">Товары</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Система управления доставкой</p>
+    </footer>
+</body>
+</html>
